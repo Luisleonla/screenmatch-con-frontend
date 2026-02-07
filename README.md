@@ -2,19 +2,35 @@
 
 # ScreenMatch
 
-Proyecto desarrollado durante el segundo curso de la formación Avanzando con Java de Alura
+Creando tu primera API y conectándola al Front End
 
 ## 🔨 Objetivos del proyecto
 
-1. Avanzar en el proyecto Screenmatch, iniciado en el primer curso de la formación, creando un menú con varias opciones;
-   + Se realiza una modificación al menú para que el usuario pueda elegir entre buscar una sere, episodios, mostrar las busquedas realizadas o terminar el programa y añadiendo un switch case para ejecutar el método correspondiente
-1. Modelar las abstracciones de la aplicación a través de clases, enums, atributos y métodos;
-   + Se crea un record DatosSerie para establecer los valores iniciales que nos arroja la API sin ningún tratamiento.
-   + Se realiza a su vez una clase Serie que la que procesará los datos extraidos de la API y les dará el tratamiento de acuerdo a las reglas del negocio que establescamos.
-   + Para este ejercicio se desea implementar un ordenamiento a partir de las cátegorias, para lo cual se crea un enum Categoria que basicamente va a guardar todas las categorias como constantes al ser valores que no deben modificarse y a los cualse se les asigna un valor asociado. En otras palabras, la instancia será la categoría en español que usaremos en nuestro programa y el identificador será la forma en la que se realizará el match con la información obtenida de la API.
-     + Al asignar un valor asociado a las instancias del Enum, se debe crear un nuevo argumento y un constructor que reciba el valor asociado y realice el match con nuestra instancia para retornar el valor exacto.
-1. Consumir la API del ChatGPT(Opcional;
-1. Utilizar Spring Data JPA para persistir datos en la base de datos;
-1. Conocer varios tipos de bases de datos y utilizar PostgreSQL;
-1. Trabajar con varios tipos de consultas a la base de datos;
-1. Profundizar en la interfaz JPA Repository.
+1. Lograr que nuestra aplicación Screenmatch se logre conectar como página WEB.
+   + Incluir una nueva dependencia de `spring-boot-started` pero ahora como `-web`
+   + crear una nueva clase Application para realizar los cambios necesarios para usar nuestra nueva dependencia y que en lugar de interactuar con la consolo, lo podamos hacer mediante la página WEB.
+   + En el proceso de ejecución, si intentamos correr el programa y nos lanza un error de uso del puerto 8080, podemos usar la siguiente configuración en `application.properties`: server.port=8081
+2. Mostrar datos en página web vinculada. 
+   + Comenzando con el uso de spring web, debemos crear una clase "Controller" que la que incluira los comandos para la vinculación de nuestro back con el front. Para que spring lo logré ubicar es muy importante el uso de las anotaciones `@RestController` y `@GetMapping("/series")@GetMapping("/series")`, con esto se irá ejecutando la lógica que establexcamos en nuestro código.
+   + Para lograr realizar un test sencillo y comprobar el funcionamiento correcto de nuestra clase Controller, podemos crear un método sencillo que retorne una cadena de texto, algo como: `return "Primer mensaje de mi página"`
+3. Cuidando la protección de datos para 
+   + Ahora podemos empezar a traer la información que deseamos manejar en nuestra aplicación, para lo cual podemos crear un método que llame dicha información de nuestra BDD ysando la interface repositorio. Este nuevo método retornara una lista con la información solicitada. Por ahora solo se visualizará en el puerto 8080 la información en formato json.
+   + Ahora bien, considerando que el proyecto se intenta ejecutar en el puerto 5500, debemos crear una clase "CorsConfiguration" en nuestro proyecto Java que configure los permisos para que lo que estamos haciendo se vea de igual manera en el puerto 5500. 
+
+
+> Spring Framework ofrece una amplia gama de anotaciones para el desarrollo de aplicaciones web. Aquí están algunas de las anotaciones más comunes e importantes usadas en Spring para aplicaciones web:
+> @Controller: Usada para marcar una clase como un controlador en el patrón MVC (Model-View-Controller). Esta anotación se utiliza para recibir peticiones y manejar lógica de negocios.
+> 
+> @RestController: Una variante de @Controller, específica para APIs RESTful. Combina las anotaciones @Controller y 
+> @ResponseBody, señalando que cada método retorna un objeto serializado directamente en JSON o XML como respuesta.
+> @RequestMapping: Define mapeos entre URLs y métodos de controlador. Especifica las URLs a las que un método del controlador debe responder y los métodos HTTP correspondientes (GET, POST, PUT, DELETE, etc.).
+> @GetMapping, @PostMapping, @PutMapping, @DeleteMapping: Abreviaturas para las operaciones HTTP GET, POST, PUT y DELETE, respectivamente, en métodos de controlador.
+> @RequestParam: Usada para mapear los parámetros de petición HTTP a los parámetros del método del controlador.
+> @PathVariable: Usada para vincular variables de plantilla de URL a parámetros de métodos de controlador.
+> @RequestBody: Utilizada para mapear el cuerpo de la petición HTTP a un objeto de entrada del método del controlador.
+> @ResponseBody: Indica que el valor retornado por el método del controlador debe ser usado directamente como cuerpo de la respuesta HTTP.
+> @Valid y @Validated: Utilizadas para activar la validación de entrada en el lado del servidor. Generalmente combinadas con anotaciones de validación, como @NotNull, @Size, @Min, @Max, entre otras.
+> 
+> @CrossOrigin: Utilizada para configurar permisos de acceso a recursos de diferentes orígenes (CORS - Cross-Origin Resource Sharing).
+> 
+> Estas son algunas de las anotaciones más usadas en el desarrollo de aplicaciones web con Spring. La aplicación de estas puede variar dependiendo de las necesidades específicas de tu aplicación y de las versiones de Spring usadas.
